@@ -1,0 +1,10 @@
+Setup project environment | Initialize backend and frontend structure | setup,backend,frontend
+Blockchain connection setup | Integrate blockchain layer for hashing and storage | blockchain,backend
+Smart contract: content verification | Develop and deploy smart contract for content ownership | blockchain,smart-contracts
+User registration | Build basic authentication and wallet login | frontend,backend,auth
+Content hashing feature | Enable users to upload content and generate SHA-256 hashes | frontend,blockchain
+Verification page | Create simple UI for verification and ownership lookup | frontend,ui
+Basic branding and UI design | Implement lightweight design system using Tailwind | frontend,ui,design
+Documentation and README | Add setup instructions, overview, and contribution guide | documentation
+Testing and QA | Test complete flow and document results | testing
+Sprint review and demo | Prepare MVP demo and collect feedback | sprint,review
