@@ -1,87 +1,70 @@
-import { Store, ShoppingCart } from 'lucide-react';
-import { SellerRegistration } from './components/SellerRegistration';
-import { SellerDashboard } from './components/SellerDashboard';
-import { BuyerDashboard } from './components/BuyerDashboard';
-import { useState, useEffect } from 'react';
-import { useWeb3 } from './hooks/useWeb3';
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import Navbar from './components/Navbar';
+import Footer from './components/Footer';
+import HeroSection from './components/HeroSection';
+import HowItWorks from './components/HowItWorks';
+import SellerCard from './components/SellerCard';
+import SellerRegistrationPage from './components/SellerRegistrationPage';
+import VerificationFlowPage from './components/VerificationFlowPage';
+import SellerDashboardPage from './components/SellerDashboardPage';
+import PublicBadgeView from './components/PublicBadgeView';
+import { mockSellers } from './data/mockSellers';
+
+type AppState = 'landing' | 'register' | 'verify' | 'dashboard' | 'publicView';
 
 function App() {
-  const { isConnected, connect, address } = useWeb3();
-  const [showSellerReg, setShowSellerReg] = useState(false);
-  const [showSellerDash, setShowSellerDash] = useState(false);
-  const [showBuyerDash, setShowBuyerDash] = useState(false);
+  const [appState, setAppState] = useState<AppState>('landing');
+  const [registeredStoreName, setRegisteredStoreName] = useState('');
 
-  useEffect(() => {
-    if (isConnected && address) {
-      // Optionally, set a default view after connection, e.g., seller dashboard
-      // setShowSellerDash(true);
-    }
-  }, [isConnected, address]);
+  const handleRegistrationSuccess = (storeName: string) => {
+    setRegisteredStoreName(storeName);
+    setAppState('verify');
+  };
 
-  const handleSellerRegistrationSuccess = () => {
-    setShowSellerReg(false);
-    setShowSellerDash(true);
+  const handleVerificationComplete = () => {
+    setAppState('dashboard');
   };
 
   return (
-    <div className="min-h-screen bg-gray-100">
-      <header className="bg-white shadow-sm">
-        <div className="container mx-auto px-4 py-4 flex justify-between items-center">
-          <h1 className="text-xl font-bold text-gray-800">Authentix</h1>
-          <nav className="flex space-x-4">
-            {isConnected && (
-              <>
-                <button
-                  onClick={() => { setShowSellerReg(true); setShowSellerDash(false); setShowBuyerDash(false); }}
-                  className="flex items-center space-x-2 text-gray-600 hover:text-gray-900"
-                >
-                  <Store className="w-5 h-5" />
-                  <span>Seller Register</span>
-                </button>
-                <button
-                  onClick={() => { setShowSellerDash(true); setShowSellerReg(false); setShowBuyerDash(false); }}
-                  className="flex items-center space-x-2 text-gray-600 hover:text-gray-900"
-                >
-                  <Store className="w-5 h-5" />
-                  <span>Seller Dashboard</span>
-                </button>
-                <button
-                  onClick={() => { setShowBuyerDash(true); setShowSellerReg(false); setShowSellerDash(false); }}
-                  className="flex items-center space-x-2 text-gray-600 hover:text-gray-900"
-                >
-                  <ShoppingCart className="w-5 h-5" />
-                  <span>Buyer Dashboard</span>
-                </button>
-              </>
-            )}
-          </nav>
-          {!isConnected && (
-            <button
-              onClick={connect}
-              className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-medium transition-colors"
-            >
-              Connect Wallet
-            </button>
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 flex flex-col">
+      <Navbar />
+      <main className="flex-grow">
+        <AnimatePresence mode="wait">
+          {appState === 'landing' && (
+            <motion.div key="landing" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+              <HeroSection onGetVerified={() => setAppState('register')} />
+              <HowItWorks />
+              <section className="py-16 md:py-24 bg-gradient-to-br from-slate-50 to-cyan-50 relative">
+                <div className="absolute inset-0 overflow-hidden pointer-events-none">
+                  <div className="absolute top-20 right-20 w-72 h-72 bg-gradient-to-bl from-blue-300 to-cyan-300 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse"></div>
+                </div>
+                <div className="container mx-auto px-4 text-center relative z-10">
+                  <h2 className="text-4xl font-bold bg-gradient-to-r from-slate-900 via-blue-700 to-indigo-700 bg-clip-text text-transparent mb-12">Trusted Stores Showcase</h2>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    {mockSellers.slice(0, 3).map((seller) => (
+                      <SellerCard key={seller.id} name={seller.name} trustScore={seller.trustScore} imageUrl={seller.imageUrl} />
+                    ))}
+                  </div>
+                </div>
+              </section>
+            </motion.div>
           )}
-          {isConnected && address && (
-            <div className="flex items-center gap-2 bg-blue-50 px-4 py-2 rounded-lg border border-blue-200">
-              <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-              <span className="text-sm font-medium text-slate-700">{`${address.substring(0, 6)}...${address.substring(address.length - 4)}`}</span>
-            </div>
+          {appState === 'register' && (
+            <SellerRegistrationPage key="register" onRegisterSuccess={handleRegistrationSuccess} />
           )}
-        </div>
-      </header>
-
-      <main className="container mx-auto px-4 py-8">
-        {!isConnected && (
-          <div className="text-center text-gray-600 text-lg">
-            Please connect your MetaMask wallet to use Authentix.
-          </div>
-        )}
-        {isConnected && showSellerReg && <SellerRegistration onSuccess={handleSellerRegistrationSuccess} />}
-        {isConnected && showSellerDash && <SellerDashboard />}
-        {isConnected && showBuyerDash && <BuyerDashboard />}
+          {appState === 'verify' && (
+            <VerificationFlowPage key="verify" onVerificationComplete={handleVerificationComplete} />
+          )}
+          {appState === 'dashboard' && (
+            <SellerDashboardPage key="dashboard" storeName={registeredStoreName} />
+          )}
+          {appState === 'publicView' && (
+            <PublicBadgeView key="publicView" storeName={registeredStoreName || "Demo Store"} />
+          )}
+        </AnimatePresence>
       </main>
+      <Footer />
     </div>
   );
 }

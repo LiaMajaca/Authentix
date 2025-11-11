@@ -98,60 +98,66 @@ export const SellerDashboard = () => {
             </div>
           </div>
 
-          <div className="bg-gradient-to-br from-green-50 to-green-100 p-4 rounded-lg border border-green-200">
+          <div className="bg-gradient-to-br from-emerald-50 to-teal-100 p-4 rounded-lg border-2 border-emerald-300 shadow-md hover:shadow-lg transition-all">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-slate-600 mb-1">Success Rate</p>
-                <p className="text-3xl font-bold text-green-600">
+                <p className="text-sm font-semibold text-slate-700 mb-1 uppercase tracking-wide">Success Rate</p>
+                <p className="text-3xl font-bold bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent">
                   {Math.round(seller.delivery_stats_success_rate)}%
                 </p>
               </div>
-              <TrendingUp className="w-8 h-8 text-green-400" />
-            </div>
-          </div>
-
-          <div className="bg-gradient-to-br from-yellow-50 to-yellow-100 p-4 rounded-lg border border-yellow-200">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm text-slate-600 mb-1">VTT Rewards</p>
-                <p className="text-3xl font-bold text-yellow-600">{totalVTT.toFixed(0)}</p>
+              <div className="p-3 bg-emerald-200 rounded-lg shadow-md">
+                <TrendingUp className="w-8 h-8 text-emerald-700" />
               </div>
-              <Coins className="w-8 h-8 text-yellow-400" />
             </div>
           </div>
 
-          <div className="bg-gradient-to-br from-purple-50 to-purple-100 p-4 rounded-lg border border-purple-200">
+          <div className="bg-gradient-to-br from-orange-50 to-amber-100 p-4 rounded-lg border-2 border-orange-300 shadow-md hover:shadow-lg transition-all">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-slate-600 mb-1">Badge Status</p>
-                <p className="text-lg font-bold text-purple-600">
-                  {seller.has_trust_badge ? 'Verified' : 'Not Yet'}
+                <p className="text-sm font-semibold text-slate-700 mb-1 uppercase tracking-wide">VTT Rewards</p>
+                <p className="text-3xl font-bold bg-gradient-to-r from-orange-600 to-amber-600 bg-clip-text text-transparent">{totalVTT.toFixed(0)}</p>
+              </div>
+              <div className="p-3 bg-orange-200 rounded-lg shadow-md">
+                <Coins className="w-8 h-8 text-orange-700" />
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-gradient-to-br from-violet-50 to-purple-100 p-4 rounded-lg border-2 border-purple-300 shadow-md hover:shadow-lg transition-all">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm font-semibold text-slate-700 mb-1 uppercase tracking-wide">Badge Status</p>
+                <p className="text-lg font-bold text-purple-700">
+                  {seller.has_trust_badge ? '✓ Verified' : '⏳ Not Yet'}
                 </p>
               </div>
-              <Award className="w-8 h-8 text-purple-400" />
+              <div className="p-3 bg-purple-200 rounded-lg shadow-md">
+                <Award className="w-8 h-8 text-purple-700" />
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
-        <h3 className="text-xl font-bold text-slate-800 mb-4">Recent Transactions</h3>
+      <div className="bg-gradient-to-br from-white to-blue-50 rounded-xl p-6 shadow-md border-2 border-blue-200/50">
+        <h3 className="text-xl font-bold bg-gradient-to-r from-slate-800 to-blue-700 bg-clip-text text-transparent mb-4">Recent Transactions</h3>
         {transactions.length > 0 ? (
           <div className="space-y-2">
             {transactions.slice(0, 5).map((tx: any) => (
-              <div key={tx.id} className="flex items-center justify-between p-3 bg-slate-50 rounded-lg">
+              <div key={tx.id} className="flex items-center justify-between p-4 bg-gradient-to-r from-slate-50 to-cyan-50 rounded-lg border border-cyan-200/50 hover:border-cyan-300 transition-colors">
                 <div>
-                  <p className="font-medium text-slate-700">{tx.product_name}</p>
+                  <p className="font-semibold text-slate-800">{tx.product_name}</p>
                   <p className="text-sm text-slate-600">
                     Amount: {tx.amount} | Status: {tx.status}
                   </p>
                 </div>
-                <span className={`px-3 py-1 rounded-full text-sm font-medium ${
+                <span className={`px-3 py-1 rounded-full text-sm font-bold transition-all ${
                   tx.delivery_confirmed
-                    ? 'bg-green-100 text-green-700'
-                    : 'bg-yellow-100 text-yellow-700'
+                    ? 'bg-gradient-to-r from-emerald-200 to-teal-200 text-emerald-800 border border-emerald-400'
+                    : 'bg-gradient-to-r from-amber-200 to-orange-200 text-amber-800 border border-amber-400'
                 }`}>
-                  {tx.delivery_confirmed ? 'Delivered' : 'Pending'}
+                  {tx.delivery_confirmed ? '✓ Delivered' : '⏳ Pending'}
                 </span>
               </div>
             ))}
@@ -161,24 +167,24 @@ export const SellerDashboard = () => {
         )}
       </div>
 
-      <div className="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
-        <h3 className="text-xl font-bold text-slate-800 mb-4">VTT Rewards History</h3>
+      <div className="bg-gradient-to-br from-white to-blue-50 rounded-xl p-6 shadow-md border-2 border-blue-200/50">
+        <h3 className="text-xl font-bold bg-gradient-to-r from-slate-800 to-blue-700 bg-clip-text text-transparent mb-4">VTT Rewards History</h3>
         {rewards.length > 0 ? (
           <div className="space-y-2">
             {rewards.slice(0, 5).map((reward: any) => (
-              <div key={reward.id} className="flex items-center justify-between p-3 bg-slate-50 rounded-lg">
+              <div key={reward.id} className="flex items-center justify-between p-4 bg-gradient-to-r from-slate-50 to-cyan-50 rounded-lg border border-cyan-200/50 hover:border-cyan-300 transition-colors">
                 <div>
-                  <p className="font-medium text-slate-700">+{reward.amount} VTT</p>
+                  <p className="font-semibold text-slate-800">+{reward.amount} VTT</p>
                   <p className="text-sm text-slate-600">
                     {new Date(reward.created_at).toLocaleDateString()}
                   </p>
                 </div>
-                <span className={`px-3 py-1 rounded-full text-sm font-medium ${
+                <span className={`px-3 py-1 rounded-full text-sm font-bold transition-all ${
                   reward.claimed
-                    ? 'bg-blue-100 text-blue-700'
-                    : 'bg-gray-100 text-gray-700'
+                    ? 'bg-gradient-to-r from-cyan-200 to-blue-200 text-cyan-800 border border-cyan-400'
+                    : 'bg-gradient-to-r from-slate-200 to-slate-300 text-slate-800 border border-slate-400'
                 }`}>
-                  {reward.claimed ? 'Claimed' : 'Pending'}
+                  {reward.claimed ? '✓ Claimed' : '⏳ Pending'}
                 </span>
               </div>
             ))}
